@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>闲鱼运营助手</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- 侧边栏 -->
+<aside class="sidebar">
+  <div class="logo">
+    <span class="logo-icon">🐟</span>
+    <span>闲鱼运营助手</span>
+  </div>
+  <nav class="nav">
+    <a href="#" data-tab="dashboard" class="nav-item active">
+      <span class="nav-icon">📊</span> 数据看板
+    </a>
+    <a href="#" data-tab="products" class="nav-item">
+      <span class="nav-icon">📦</span> 商品管理
+    </a>
+    <a href="#" data-tab="orders" class="nav-item">
+      <span class="nav-icon">📋</span> 订单管理
+    </a>
+    <a href="#" data-tab="copywriter" class="nav-item">
+      <span class="nav-icon">✍️</span> 文案生成
+    </a>
+    <a href="#" data-tab="messages" class="nav-item">
+      <span class="nav-icon">💬</span> 消息模板
+    </a>
+    <a href="#" data-tab="profit" class="nav-item">
+      <span class="nav-icon">💰</span> 利润计算
+    </a>
+    <a href="#" data-tab="settings" class="nav-item">
+      <span class="nav-icon">⚙️</span> 系统设置
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <small>本地运行 · 数据不上云</small>
+  </div>
+</aside>
+
+<!-- 主内容区 -->
+<main class="main">
+
+  <!-- ========== 数据看板 ========== -->
+  <section id="tab-dashboard" class="tab-content active">
+    <h1>数据看板</h1>
+    <div class="stats-grid" id="stats-cards"></div>
+
+    <div class="panel-row">
+      <div class="panel">
+        <h3>📋 最近订单</h3>
+        <table class="table" id="tbl-recent-orders">
+          <thead><tr><th>商品</th><th>买家</th><th>金额</th><th>利润</th><th>状态</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>🏆 热销商品TOP10</h3>
+        <table class="table" id="tbl-top-products">
+          <thead><tr><th>商品</th><th>价格</th><th>销量</th><th>状态</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 商品管理 ========== -->
+  <section id="tab-products" class="tab-content">
+    <div class="tab-header">
+      <h1>商品管理</h1>
+      <div class="filter-bar">
+        <select id="filter-category">
+          <option value="">全部类型</option>
+          <option value="virtual">虚拟商品</option>
+          <option value="physical">实体商品</option>
+        </select>
+        <select id="filter-status">
+          <option value="">全部状态</option>
+          <option value="active">在售</option>
+          <option value="inactive">已下架</option>
+          <option value="sold">已售出</option>
+        </select>
+        <button class="btn btn-primary" onclick="openProductForm()">+ 添加商品</button>
+      </div>
+    </div>
+    <table class="table" id="tbl-products">
+      <thead><tr><th>ID</th><th>名称</th><th>类型</th><th>售价</th><th>成本</th><th>销量</th><th>状态</th><th>操作</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- ========== 订单管理 ========== -->
+  <section id="tab-orders" class="tab-content">
+    <div class="tab-header">
+      <h1>订单管理</h1>
+      <div class="filter-bar">
+        <select id="order-filter-status">
+          <option value="">全部状态</option>
+          <option value="pending">待处理</option>
+          <option value="paid">已付款</option>
+          <option value="shipped">已发货</option>
+          <option value="completed">已完成</option>
+          <option value="refunded">已退款</option>
+        </select>
+        <button class="btn btn-primary" onclick="openOrderForm()">+ 录入订单</button>
+      </div>
+    </div>
+    <table class="table" id="tbl-orders">
+      <thead><tr><th>ID</th><th>商品</th><th>买家</th><th>售价</th><th>成本</th><th>费用</th><th>利润</th><th>状态</th><th>操作</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <!-- ========== 文案生成 ========== -->
+  <section id="tab-copywriter" class="tab-content">
+    <h1>闲鱼文案生成器</h1>
+    <div class="panel copywriter-panel">
+      <div class="form-row">
+        <div class="form-group flex-1">
+          <label>商品名称 *</label>
+          <input type="text" id="copy-name" placeholder="例如：机械键盘 Cherry青轴">
+        </div>
+        <div class="form-group" style="width:200px">
+          <label>文案风格</label>
+          <select id="copy-style"><option value="simple">简约风</option><option value="zhongcao">推荐风</option><option value="professional">专业风</option></select>
+        </div>
+      </div>
+      <div class="form-row cols-3">
+        <div class="form-group"><label>分类</label><input type="text" id="copy-category" placeholder="例如：数码"></div>
+        <div class="form-group"><label>价格</label><input type="text" id="copy-price" placeholder="例如：199"></div>
+        <div class="form-group"><label>规格</label><input type="text" id="copy-specs" placeholder="例如：95新带原盒"></div>
+      </div>
+      <div class="form-row cols-3">
+        <div class="form-group"><label>转卖原因</label><input type="text" id="copy-reason" placeholder="例如：换了新的用不上了"></div>
+        <div class="form-group"><label>使用感受</label><input type="text" id="copy-experience" placeholder="例如：手感很好，用了半年"></div>
+        <div class="form-group"><label>适合人群</label><input type="text" id="copy-target" placeholder="例如：办公/游戏玩家"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group flex-1"><label>包含内容</label><input type="text" id="copy-package" placeholder="例如：键盘+原装数据线+拔键器"></div>
+        <div class="form-group"><label style="visibility:hidden">.</label>
+          <label class="checkbox-label"><input type="checkbox" id="copy-freeshipping"> 包邮</label>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="generateCopy()">✨ 生成文案</button>
+
+      <div id="copy-result" class="copy-result" style="display:none">
+        <div class="result-section">
+          <label>📌 标题</label>
+          <div class="copy-box">
+            <span id="result-title"></span>
+            <button class="btn btn-sm" onclick="copyText('result-title')">复制</button>
+          </div>
+        </div>
+        <div class="result-section">
+          <label>📝 描述</label>
+          <div class="copy-box">
+            <pre id="result-desc"></pre>
+            <button class="btn btn-sm" onclick="copyText('result-desc')">复制</button>
+          </div>
+        </div>
+        <div class="result-section">
+          <label>🏷️ 标签</label>
+          <div class="copy-box">
+            <span id="result-tags"></span>
+            <button class="btn btn-sm" onclick="copyText('result-tags')">复制</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 消息模板 ========== -->
+  <section id="tab-messages" class="tab-content">
+    <div class="tab-header">
+      <h1>消息模板</h1>
+      <button class="btn btn-primary" onclick="openTemplateForm()">+ 添加模板</button>
+    </div>
+    <div class="template-grid" id="template-list"></div>
+  </section>
+
+  <!-- ========== 利润计算 ========== -->
+  <section id="tab-profit" class="tab-content">
+    <h1>💰 利润计算器</h1>
+    <p class="hint" style="margin-bottom:20px">输入进货价，自动算出闲鱼建议售价和净利润。支持三平台比价。</p>
+
+    <div class="panel-row">
+      <!-- 左侧：简易计算器 -->
+      <div class="panel">
+        <h3>🧮 快速计算</h3>
+        <div class="form-row cols-2">
+          <div class="form-group"><label>商品名称</label><input type="text" id="calc-name" placeholder="例如：蓝牙耳机"></div>
+          <div class="form-group"><label>进货平台</label><select id="calc-platform"><option value="pdd">拼多多</option><option value="1688">1688</option><option value="taobao">淘宝</option><option value="other">其他</option></select></div>
+        </div>
+        <div class="form-row cols-2">
+          <div class="form-group"><label>进货价（元）*</label><input type="number" id="calc-purchase" step="0.01" placeholder="你在拼多多/1688看到的价格" oninput="autoCalcProfit()"></div>
+          <div class="form-group"><label>运费（元）</label><input type="number" id="calc-shipping" step="0.01" value="0" oninput="autoCalcProfit()"></div>
+        </div>
+        <div class="form-row cols-2">
+          <div class="form-group"><label>闲鱼售价（元）留空自动推荐</label><input type="number" id="calc-selling" step="0.01" placeholder="不填则自动算建议售价" oninput="autoCalcProfit()"></div>
+          <div class="form-group"><label>目标利润率（%）</label><input type="range" id="calc-rate" min="10" max="60" value="30" oninput="$('calc-rate-val').textContent=this.value+'%'; autoCalcProfit()"><span id="calc-rate-val" style="font-weight:600;color:#ff5000">30%</span></div>
+        </div>
+
+        <!-- 计算结果 -->
+        <div id="calc-result" style="display:none;margin-top:16px;padding:16px;background:#fafafa;border-radius:8px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px">
+            <div style="text-align:center"><div style="font-size:12px;color:#999">建议售价</div><div style="font-size:24px;font-weight:700;color:#ff5000" id="res-price">-</div></div>
+            <div style="text-align:center"><div style="font-size:12px;color:#999">净利润</div><div style="font-size:24px;font-weight:700;color:#52c41a" id="res-profit">-</div></div>
+            <div style="text-align:center"><div style="font-size:12px;color:#999">利润率</div><div style="font-size:24px;font-weight:700;color:#333" id="res-rate">-</div></div>
+          </div>
+          <div style="font-size:12px;color:#999;border-top:1px solid #eee;padding-top:8px;">
+            <span>进价<b id="res-cost">-</b></span>
+            <span style="margin-left:12px">运费<b id="res-ship">-</b></span>
+            <span style="margin-left:12px">平台费<b id="res-fee">-</b></span>
+            <span style="margin-left:12px">盈亏平衡价<b id="res-breakeven" style="color:#ff4d4f">-</b></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：三平台比价 -->
+      <div class="panel">
+        <h3>📊 三平台比价</h3>
+        <p class="hint">同一个商品，对比在拼多多/1688/淘宝进货，哪个利润最高。</p>
+        <div class="form-group"><label>商品名称</label><input type="text" id="compare-name" placeholder="输入商品名"></div>
+        <div class="form-row cols-3">
+          <div class="form-group"><label>🛒 拼多多进价</label><input type="number" id="cmp-pdd" step="0.01" placeholder="元" oninput="autoCompare()"></div>
+          <div class="form-group"><label>🏭 1688进价</label><input type="number" id="cmp-1688" step="0.01" placeholder="元" oninput="autoCompare()"></div>
+          <div class="form-group"><label>🛍️ 淘宝进价</label><input type="number" id="cmp-tb" step="0.01" placeholder="元" oninput="autoCompare()"></div>
+        </div>
+        <div class="form-row cols-2">
+          <div class="form-group"><label>闲鱼售价（留空自动推荐）</label><input type="number" id="compare-selling" step="0.01" placeholder="自动推荐" oninput="autoCompare()"></div>
+          <div class="form-group"><label>目标利润率</label><input type="range" id="compare-rate" min="10" max="60" value="30" oninput="$('compare-rate-val').textContent=this.value+'%'; autoCompare()"><span id="compare-rate-val" style="font-weight:600;color:#ff5000">30%</span></div>
+        </div>
+        <div id="compare-result" style="display:none;margin-top:12px">
+          <table class="table" id="tbl-compare">
+            <thead><tr><th>平台</th><th>进价</th><th>建议售价</th><th>净利润</th><th>利润率</th><th>评价</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div id="compare-best" style="margin-top:8px;padding:8px 12px;background:#f6ffed;border-radius:6px;font-size:14px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 自动抓取区域 -->
+    <div class="panel" style="margin-top:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 style="margin:0">🤖 自动比价监控（20个热门商品）</h3>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span id="scrape-status" style="font-size:12px;color:#999">就绪</span>
+          <button class="btn btn-primary" id="btn-scrape" onclick="runAutoScrape()">🔄 开始抓取</button>
+        </div>
+      </div>
+      <p class="hint">自动从1688和拼多多抓取价格，计算闲鱼建议售价和预期利润。每次抓取约需1-2分钟。</p>
+
+      <!-- 进度条 -->
+      <div id="scrape-progress" style="display:none;margin:12px 0">
+        <div style="background:#eee;border-radius:4px;height:6px;overflow:hidden">
+          <div id="scrape-bar" style="background:#ff5000;height:100%;width:0%;transition:width 0.3s"></div>
+        </div>
+        <div id="scrape-progress-text" style="font-size:12px;color:#999;margin-top:4px"></div>
+      </div>
+
+      <!-- 结果表格 -->
+      <div id="scrape-results" style="display:none;margin-top:12px">
+        <table class="table" id="tbl-scrape">
+          <thead><tr><th>商品</th><th>品类</th><th>最低进价</th><th>平台</th><th>建议售价</th><th>预期利润</th><th>利润率</th><th>操作</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div id="scrape-summary" style="margin-top:8px;font-size:13px;color:#666"></div>
+      </div>
+
+      <!-- 单商品快速搜索 -->
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid #eee">
+        <div class="form-row">
+          <div class="form-group flex-1"><label>快速搜索单个商品</label><input type="text" id="quick-search" placeholder="输入商品名，直接搜各平台价格"></div>
+          <div class="form-group"><label style="visibility:hidden">.</label><button class="btn" onclick="quickSearch()">🔍 搜索</button></div>
+        </div>
+        <div id="quick-result" style="display:none;margin-top:8px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 系统设置 ========== -->
+  <section id="tab-settings" class="tab-content">
+    <h1>系统设置</h1>
+    <div class="panel" style="max-width:600px">
+      <h3>📧 邮件发送设置（虚拟商品自动发货）</h3>
+      <p class="hint">用于虚拟商品拍下后自动发送网盘链接到买家邮箱。QQ邮箱需在设置中生成授权码。</p>
+      <div class="form-group"><label>SMTP服务器</label><input type="text" id="email-smtp" value="smtp.qq.com"></div>
+      <div class="form-group"><label>端口</label><input type="number" id="email-port" value="465"></div>
+      <div class="form-group"><label>邮箱地址</label><input type="email" id="email-addr" placeholder="your@qq.com"></div>
+      <div class="form-group"><label>授权码（非登录密码）</label><input type="password" id="email-pwd" placeholder="QQ邮箱→设置→账户→生成授权码"></div>
+      <div class="form-group"><label>发件人名称</label><input type="text" id="email-sender" value="闲鱼小店"></div>
+      <div class="form-row">
+        <button class="btn" onclick="saveEmailSettings()">💾 保存设置</button>
+        <button class="btn btn-outline" onclick="testEmail()">🔗 测试连接</button>
+        <label class="checkbox-label"><input type="checkbox" id="email-active"> 启用自动发货</label>
+      </div>
+      <div id="email-test-msg" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 商品弹窗 -->
+<div id="product-modal" class="modal" style="display:none">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="product-modal-title">添加商品</h3>
+      <button class="modal-close" onclick="closeModal('product-modal')">×</button>
+    </div>
+    <form id="product-form">
+      <input type="hidden" id="prod-id">
+      <div class="form-group"><label>商品名称 *</label><input type="text" id="prod-name" required></div>
+      <div class="form-row cols-2">
+        <div class="form-group"><label>售价 *</label><input type="number" id="prod-price" step="0.01" required></div>
+        <div class="form-group"><label>成本价</label><input type="number" id="prod-cost" step="0.01"></div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group"><label>类型 *</label><select id="prod-category"><option value="virtual">虚拟商品</option><option value="physical">实体商品</option></select></div>
+        <div class="form-group"><label>状态</label><select id="prod-status"><option value="active">在售</option><option value="inactive">已下架</option><option value="sold">已售出</option></select></div>
+      </div>
+      <div class="form-group"><label>子分类</label><input type="text" id="prod-type" placeholder="例如：教程 / 数码 / 家居"></div>
+      <div class="form-group"><label>描述</label><textarea id="prod-desc" rows="4" placeholder="商品详细描述..."></textarea></div>
+      <div class="form-group"><label>网盘链接（虚拟商品发货用）</label><input type="text" id="prod-link" placeholder="https://pan.baidu.com/s/xxx 提取码:xxx"></div>
+      <div class="form-group"><label>标签（逗号分隔）</label><input type="text" id="prod-tags" placeholder="闲置,转让,实惠"></div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">保存</button>
+        <button type="button" class="btn" onclick="closeModal('product-modal')">取消</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 订单弹窗 -->
+<div id="order-modal" class="modal" style="display:none">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="order-modal-title">录入订单</h3>
+      <button class="modal-close" onclick="closeModal('order-modal')">×</button>
+    </div>
+    <form id="order-form">
+      <input type="hidden" id="order-id">
+      <div class="form-row cols-2">
+        <div class="form-group"><label>商品名称 *</label><input type="text" id="order-product-name" required></div>
+        <div class="form-group"><label>关联商品ID</label><input type="number" id="order-product-id"></div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group"><label>买家昵称</label><input type="text" id="order-buyer"></div>
+        <div class="form-group"><label>买家邮箱（虚拟商品必填）</label><input type="email" id="order-contact"></div>
+      </div>
+      <div class="form-row cols-3">
+        <div class="form-group"><label>售价 *</label><input type="number" id="order-price" step="0.01" required></div>
+        <div class="form-group"><label>成本</label><input type="number" id="order-cost" step="0.01"></div>
+        <div class="form-group"><label>运费</label><input type="number" id="order-shipping" step="0.01" value="0"></div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group"><label>平台手续费</label><input type="number" id="order-fee" step="0.01" value="0"></div>
+        <div class="form-group">
+          <label>商品类型</label>
+          <select id="order-is-virtual"><option value="1">虚拟商品</option><option value="0">实体商品</option></select>
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="form-group"><label>状态</label><select id="order-status"><option value="pending">待处理</option><option value="paid">已付款</option><option value="shipped">已发货</option><option value="completed">已完成</option><option value="refunded">已退款</option></select></div>
+        <div class="form-group"><label>物流/备注</label><input type="text" id="order-tracking" placeholder="快递单号或备注信息"></div>
+      </div>
+      <div class="form-group"><label>备注</label><input type="text" id="order-notes"></div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">保存</button>
+        <button type="button" class="btn" onclick="closeModal('order-modal')">取消</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 消息模板弹窗 -->
+<div id="template-modal" class="modal" style="display:none">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="template-modal-title">添加消息模板</h3>
+      <button class="modal-close" onclick="closeModal('template-modal')">×</button>
+    </div>
+    <form id="template-form">
+      <input type="hidden" id="tpl-id">
+      <div class="form-row cols-2">
+        <div class="form-group"><label>模板名称 *</label><input type="text" id="tpl-name" required></div>
+        <div class="form-group"><label>分类</label><input type="text" id="tpl-category" placeholder="例如：砍价 / 售后 / 物流"></div>
+      </div>
+      <div class="form-group"><label>触发关键词（逗号分隔）</label><input type="text" id="tpl-keywords" placeholder="例如：便宜点,最低多少,能刀吗"></div>
+      <div class="form-group"><label>回复内容 *</label><textarea id="tpl-content" rows="4" required></textarea></div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">保存</button>
+        <button type="button" class="btn" onclick="closeModal('template-modal')">取消</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

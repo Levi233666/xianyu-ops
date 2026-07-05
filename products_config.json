@@ -1,0 +1,31 @@
+{
+  "monitored_products": [
+    {"name": "车载手机支架", "keywords": "车载手机支架 导航", "category": "车载用品", "min_profit": 8, "ref_prices": {"1688": 6.5, "pdd": 8.4}},
+    {"name": "车载吸尘器", "keywords": "车载吸尘器 手持 大吸力", "category": "车载用品", "min_profit": 12, "ref_prices": {"1688": 15.0, "pdd": 22.0}},
+    {"name": "数据线三合一", "keywords": "数据线 快充 三合一", "category": "数码配件", "min_profit": 5, "ref_prices": {"1688": 2.8, "pdd": 5.9}},
+    {"name": "手机壳iPhone", "keywords": "手机壳 iPhone 硅胶 防摔", "category": "数码配件", "min_profit": 8, "ref_prices": {"1688": 2.5, "pdd": 5.9}},
+    {"name": "蓝牙耳机", "keywords": "蓝牙耳机 无线 运动 通用", "category": "数码配件", "min_profit": 15, "ref_prices": {"1688": 12.0, "pdd": 19.9}},
+    {"name": "USB桌面风扇", "keywords": "小风扇 USB 桌面 静音", "category": "季节性", "min_profit": 8, "ref_prices": {"1688": 8.0, "pdd": 12.9}},
+    {"name": "冰丝凉席", "keywords": "冰丝凉席 单人 透气 夏季", "category": "季节性", "min_profit": 20, "ref_prices": {"1688": 18.0, "pdd": 29.9}},
+    {"name": "LED护眼台灯", "keywords": "LED台灯 护眼 学习 充电", "category": "家居日用", "min_profit": 12, "ref_prices": {"1688": 15.0, "pdd": 25.0}},
+    {"name": "不锈钢保温杯", "keywords": "保温杯 不锈钢 大容量 500ml", "category": "家居日用", "min_profit": 10, "ref_prices": {"1688": 9.0, "pdd": 15.9}},
+    {"name": "免打孔挂钩", "keywords": "免打孔挂钩 强力 透明 浴室", "category": "家居日用", "min_profit": 3, "ref_prices": {"1688": 0.8, "pdd": 2.9}},
+    {"name": "瑜伽垫", "keywords": "瑜伽垫 防滑 加厚 NBR 初学者", "category": "运动户外", "min_profit": 15, "ref_prices": {"1688": 12.0, "pdd": 19.9}},
+    {"name": "计数跳绳", "keywords": "跳绳 计数 轴承 健身 成人", "category": "运动户外", "min_profit": 8, "ref_prices": {"1688": 5.0, "pdd": 9.9}},
+    {"name": "收纳盒套装", "keywords": "收纳盒 塑料 家用 套装 抽屉", "category": "家居收纳", "min_profit": 10, "ref_prices": {"1688": 8.0, "pdd": 15.9}},
+    {"name": "多层置物架", "keywords": "多层置物架 厨房 落地 浴室", "category": "家居收纳", "min_profit": 15, "ref_prices": {"1688": 13.0, "pdd": 22.0}},
+    {"name": "厨房沥水篮", "keywords": "厨房沥水篮 双层 大号 不锈钢", "category": "厨房用具", "min_profit": 8, "ref_prices": {"1688": 5.0, "pdd": 9.9}},
+    {"name": "宠物猫抓板", "keywords": "猫抓板 耐磨 大号 瓦楞纸", "category": "宠物用品", "min_profit": 8, "ref_prices": {"1688": 5.0, "pdd": 10.9}},
+    {"name": "逗猫棒套装", "keywords": "逗猫棒 羽毛 替换头 猫咪玩具", "category": "宠物用品", "min_profit": 5, "ref_prices": {"1688": 1.5, "pdd": 3.9}},
+    {"name": "袜子纯棉男", "keywords": "袜子 男 纯棉 中筒 5双装", "category": "服饰", "min_profit": 5, "ref_prices": {"1688": 6.0, "pdd": 12.9}},
+    {"name": "夏季拖鞋", "keywords": "拖鞋 夏季 家居 防滑 浴室", "category": "服饰", "min_profit": 8, "ref_prices": {"1688": 3.5, "pdd": 8.9}},
+    {"name": "创意钥匙扣", "keywords": "钥匙扣 创意 男士 金属 汽车", "category": "小商品", "min_profit": 3, "ref_prices": {"1688": 1.2, "pdd": 3.5}}
+  ],
+  "scrape_settings": {
+    "request_delay_min": 2,
+    "request_delay_max": 5,
+    "timeout": 15,
+    "max_retries": 2,
+    "results_per_platform": 3
+  }
+}
